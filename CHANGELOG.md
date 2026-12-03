@@ -1,6 +1,6 @@
 # Change log
 
-## Unreleased
+## Version 22.2.0 (2026-12-03)
 
 - Support multi URI in MongoDB connections for Open edX (panorama-elt v1.1.0)
 
