@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+- Support multi URI in MongoDB connections for Open edX (panorama-elt v1.1.0)
+
 ## Version 22.1.1 (2026-11-17)
 
 - Update MFE version release/verawood/v20261117
