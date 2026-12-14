@@ -1,6 +1,6 @@
 # Change log
 
-## Unreleased
+## Version 22.3.0 (2026-12-14)
 
 - Upgrade ELT and backend to support AWS authorization fallback chain if credentials are unset. Enable pod identity mapping for fluent bit in EKS.
 
