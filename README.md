@@ -224,10 +224,10 @@ Tutor 22 / Verawood implementation and validation details are in
 [docs/verawood-validation.md](docs/verawood-validation.md). Panorama remains a
 standalone MFE; the plugin contributes native frontend-base navigation as well.
 Before testing new images, set
-`PANORAMA_OPENEDX_BACKEND_VERSION` to the PyPI package version (default `22.0.0`), and
+`PANORAMA_OPENEDX_BACKEND_VERSION` to the PyPI package version (default `22.1.0`), and
 `PANORAMA_MFE_REPO` / `PANORAMA_MFE_VERSION`, and `PANORAMA_ELT_REPO` /
 `PANORAMA_ELT_VERSION` to your reviewed source references. The MFE defaults to
-`release/verawood/v20261117` and the extractor defaults to `v1.1.0`.
+`release/verawood/v20261117` and the extractor defaults to `v1.2.0`.
 Confirm the selected backend package and source references contain the changes
 being validated before building.
 For standalone MFE builds Tutor also supports a mounted source build context.
@@ -311,6 +311,7 @@ Set the following variables to configure Panorama:
 | `PANORAMA_DATALAKE_WORKGROUP` | `panorama` | Name of the AWS Athena workgroup |
 | `PANORAMA_AWS_ACCESS_KEY` | `OPENEDX_AWS_ACCESS_KEY` | AWS access key |
 | `PANORAMA_AWS_SECRET_ACCESS_KEY` | `OPENEDX_AWS_SECRET_ACCESS_KEY` | AWS access secret |
+
 | `PANORAMA_USE_SPLIT_MONGO` | `True` | Set to false for versions older than Maple |
 | `PANORAMA_FLB_LOG_LEVEL` | `info` | Set the Fluent Bit logging level |
 | `PANORAMA_RUN_K8S_FLUENTBIT` | `True` | Enable in exactly one SAAS/CUSTOM site per cluster; collects LMS logs from all namespaces. Set false in all other sites. |
@@ -327,6 +328,13 @@ Set the following variables to configure Panorama:
 | `PANORAMA_FLB_CPU_REQUEST` | `100m` | CPU request for Fluentbit daemonsets in K8s. |
 | `PANORAMA_FLB_MEM_LIMIT` | `256Mi` | Memory limit for Fluentbit daemonsets in K8s. |
 | `PANORAMA_FLB_CPU_LIMIT` | `500m` | CPU limit for Fluentbit daemonsets in K8s. |
+
+When tutor-contrib-k8s configures EKS Pod Identity with
+`K8S_EKS_POD_IDENTITY_ROLE_ARN` and `K8S_EKS_CLUSTER_NAME`, the enabled
+Kubernetes Fluent Bit collector gets a separate association to the same role.
+Install the ACK EKS controller and Pod Identity agent as described by
+tutor-contrib-k8s, and grant the role access to the collector's raw logs bucket.
+Existing collector pods must be recreated after the association is ready.
 
 ## Datalake Directory Structure
 

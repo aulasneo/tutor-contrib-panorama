@@ -61,8 +61,8 @@ Tutor gates backend/settings/migrations/navigation/app registration together and
 invalidates tutor-mfe caches after final configuration loading. Init applies committed
 migrations outside DEMO mode; DEMO skips backend initialization. The original
 validation used source overrides or mounted reviewed sources and required
-operator configuration. Current defaults use backend PyPI version `22.0.0`,
-MFE `release/verawood/v20261117` and extractor `v1.1.0`. Verify that these
+operator configuration. Current defaults use backend PyPI version `22.1.0`,
+MFE `release/verawood/v20261117` and extractor `v1.2.0`. Verify that these
 artifacts contain the changes being tested.
 
 CronJobs forbid overlap and have bounded deadlines/retries/history and memory

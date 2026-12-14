@@ -20,13 +20,13 @@ from tutormfe.hooks import MFE_APPS, PLUGIN_SLOTS, FRONTEND_SLOTS
 from .__about__ import __version__
 
 # PyPI package version.
-PANORAMA_OPENEDX_BACKEND_VERSION = "22.0.0"
+PANORAMA_OPENEDX_BACKEND_VERSION = "22.1.0"
 
 PANORAMA_MFE_REPO = "https://github.com/aulasneo/frontend-app-panorama.git"
 PANORAMA_MFE_VERSION = "release/verawood/v20261117"
 
 # Tag at https://github.com/aulasneo/panorama-elt.git
-PANORAMA_ELT_VERSION = "v1.1.0"
+PANORAMA_ELT_VERSION = "v1.2.0"
 
 PANORAMA_MFE_PORT = 2100
 

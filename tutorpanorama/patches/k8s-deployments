@@ -1,4 +1,17 @@
 {% if PANORAMA_RUN_K8S_FLUENTBIT and PANORAMA_MODE in ['SAAS', 'CUSTOM'] %}
+{% if K8S_EKS_POD_IDENTITY_ROLE_ARN | default('') and K8S_EKS_CLUSTER_NAME | default('') %}
+---
+apiVersion: eks.services.k8s.aws/v1alpha1
+kind: PodIdentityAssociation
+metadata:
+  name: panorama-fluent-bit
+  namespace: {{ K8S_NAMESPACE | tojson }}
+spec:
+  clusterName: {{ K8S_EKS_CLUSTER_NAME | tojson }}
+  namespace: {{ K8S_NAMESPACE | tojson }}
+  serviceAccount: fluent-bit
+  roleARN: {{ K8S_EKS_POD_IDENTITY_ROLE_ARN | tojson }}
+{% endif %}
 # Panorama logs (fluentbit) for K8s - ClusterRole
 ---
 apiVersion: v1

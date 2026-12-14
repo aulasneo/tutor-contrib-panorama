@@ -66,6 +66,36 @@ def test_mode_matrix(mode, enabled, fluent):
         assert "Panorama DEMO mode, skipping" in init
 
 
+@pytest.mark.parametrize("mode,fluent,role,expected", [
+    ("SAAS", True, "arn:aws:iam::123456789012:role/example", True),
+    ("CUSTOM", True, "arn:aws:iam::123456789012:role/example", True),
+    ("SAAS", False, "arn:aws:iam::123456789012:role/example", False),
+    ("FREE", True, "arn:aws:iam::123456789012:role/example", False),
+    ("SAAS", True, "", False),
+])
+def test_fluent_bit_pod_identity(mode, fluent, role, expected):
+    docs = list(yaml.safe_load_all(render(
+        "patches/k8s-deployments", PANORAMA_MODE=mode,
+        PANORAMA_RUN_K8S_FLUENTBIT=fluent,
+        K8S_EKS_POD_IDENTITY_ROLE_ARN=role, K8S_EKS_CLUSTER_NAME="cluster-a",
+    )))
+    associations = [doc for doc in docs if doc and doc.get("kind") == "PodIdentityAssociation"]
+    assert bool(associations) == expected
+    if expected:
+        assert associations[0]["spec"] == {"clusterName": "cluster-a", "namespace": "school-a",
+                                           "serviceAccount": "fluent-bit", "roleARN": role}
+
+
+@pytest.mark.parametrize("cluster", ["", None])
+def test_fluent_bit_pod_identity_requires_cluster(cluster):
+    docs = yaml.safe_load_all(render(
+        "patches/k8s-deployments", PANORAMA_MODE="SAAS", PANORAMA_RUN_K8S_FLUENTBIT=True,
+        K8S_EKS_POD_IDENTITY_ROLE_ARN="arn:aws:iam::123456789012:role/example",
+        K8S_EKS_CLUSTER_NAME=cluster,
+    ))
+    assert not any(doc and doc.get("kind") == "PodIdentityAssociation" for doc in docs)
+
+
 def test_configurable_sources_and_disabled_navigation():
     from tutormfe import plugin as mfe_plugin
     original_config = plugin._loaded_config.copy()
