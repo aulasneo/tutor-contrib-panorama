@@ -14,7 +14,7 @@ from typing import Any
 import click
 import importlib_resources
 
-from tutor import hooks
+from tutor import env, hooks
 from tutormfe.hooks import MFE_APPS, PLUGIN_SLOTS, FRONTEND_SLOTS
 
 from .__about__ import __version__
@@ -286,7 +286,7 @@ def extract_and_load(
     else:
         if not tables:
             raise click.BadParameter("Define either --all or --tables")
-        command.append(f"--tables {shlex.quote(tables)}")
+        command.append(f"--tables {env.escape_template(shlex.quote(tables))}")
 
     if force:
         command.append("--force")
