@@ -311,6 +311,13 @@ Set the following variables to configure Panorama:
 | `PANORAMA_DATALAKE_WORKGROUP` | `panorama` | Name of the AWS Athena workgroup |
 | `PANORAMA_AWS_ACCESS_KEY` | `OPENEDX_AWS_ACCESS_KEY` | AWS access key |
 | `PANORAMA_AWS_SECRET_ACCESS_KEY` | `OPENEDX_AWS_SECRET_ACCESS_KEY` | AWS access secret |
+
+When tutor-contrib-k8s configures EKS Pod Identity with
+`K8S_EKS_POD_IDENTITY_ROLE_ARN` and `K8S_EKS_CLUSTER_NAME`, the enabled
+Kubernetes Fluent Bit collector gets a separate association to the same role.
+Install the ACK EKS controller and Pod Identity agent as described by
+tutor-contrib-k8s, and grant the role access to the collector's raw logs bucket.
+Existing collector pods must be recreated after the association is ready.
 | `PANORAMA_USE_SPLIT_MONGO` | `True` | Set to false for versions older than Maple |
 | `PANORAMA_FLB_LOG_LEVEL` | `info` | Set the Fluent Bit logging level |
 | `PANORAMA_RUN_K8S_FLUENTBIT` | `True` | Enable in exactly one SAAS/CUSTOM site per cluster; collects LMS logs from all namespaces. Set false in all other sites. |

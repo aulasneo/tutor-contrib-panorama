@@ -1,5 +1,7 @@
 # Change log
 
+- Upgrade ELT and backend to support AWS authorization fallback chain if credentials are unset. Enable pod identity mapping for fluent bit in EKS.
+
 ## Version 22.2.0 (2026-12-03)
 
 - Support multi URI in MongoDB connections for Open edX (panorama-elt v1.1.0)
