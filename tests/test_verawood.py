@@ -86,6 +86,16 @@ def test_fluent_bit_pod_identity(mode, fluent, role, expected):
                                            "serviceAccount": "fluent-bit", "roleARN": role}
 
 
+@pytest.mark.parametrize("cluster", ["", None])
+def test_fluent_bit_pod_identity_requires_cluster(cluster):
+    docs = yaml.safe_load_all(render(
+        "patches/k8s-deployments", PANORAMA_MODE="SAAS", PANORAMA_RUN_K8S_FLUENTBIT=True,
+        K8S_EKS_POD_IDENTITY_ROLE_ARN="arn:aws:iam::123456789012:role/example",
+        K8S_EKS_CLUSTER_NAME=cluster,
+    ))
+    assert not any(doc and doc.get("kind") == "PodIdentityAssociation" for doc in docs)
+
+
 def test_configurable_sources_and_disabled_navigation():
     from tutormfe import plugin as mfe_plugin
     original_config = plugin._loaded_config.copy()
