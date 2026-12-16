@@ -60,6 +60,7 @@ config: dict[str, dict[str, Any]] = {
         "FLB_STORE_LIMIT": "1G",
         "FLB_TAIL_MEMORY_LIMIT": "32M",
         "FLB_LINE_MAX_SIZE": "1M",
+        "FLB_KUBE_BUFFER_SIZE": "4M",
         "K8S_JOB_BACKOFF_LIMIT": 1,
         "K8S_JOB_ACTIVE_DEADLINE_SECONDS": 3300,
         "K8S_CRON_STARTING_DEADLINE_SECONDS": 300,

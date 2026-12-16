@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+- Fix "cannot increase buffer" warning
+
 ## Version 22.3.1 (2026-12-14)
 
 - Use tutor.env.escape_template to escape do command arguments. Requires Tutor >= 22.0.5
