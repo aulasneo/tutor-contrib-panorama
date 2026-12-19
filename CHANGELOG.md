@@ -1,6 +1,6 @@
 # Change log
 
-## Unreleased
+## Version 22.3.2 (2026-12-19)
 
 - Fix "cannot increase buffer" warning
 
