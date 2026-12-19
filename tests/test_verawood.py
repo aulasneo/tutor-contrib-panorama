@@ -190,6 +190,12 @@ def test_cluster_collector_matches_sites_and_excludes_workers():
     assert '/tracking_logs/$TAG[1]/' in config
 
 
+def test_kubernetes_metadata_buffer_is_bounded_and_configurable():
+    path = "templates/panorama/apps/panorama-elt/fluent-bit.conf"
+    assert "Buffer_Size      4M" in render(path)
+    assert "Buffer_Size      8M" in render(path, PANORAMA_FLB_KUBE_BUFFER_SIZE="8M")
+
+
 def test_panorama_bindings_are_namespaced():
     imports = render("patches/mfe-env-config-buildtime-imports")
     assert 'AppContext' not in imports

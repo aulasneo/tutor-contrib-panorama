@@ -266,6 +266,17 @@ tail memory 32M (`PANORAMA_FLB_TAIL_MEMORY_LIMIT`) and line limit 1M
 (`PANORAMA_FLB_LINE_MAX_SIZE`). Oversized physical lines are skipped with a warning
 so subsequent records remain readable; spool exhaustion can lose data. Monitor
 object arrival and disk/backlog growth rather than relying on output-success counters.
+The Kubernetes metadata HTTP buffer defaults to 4M (`PANORAMA_FLB_KUBE_BUFFER_SIZE`).
+This is a starting point, not a measured limit. To size it for your cluster, measure
+the response on each node (with permission to access the node proxy), for example:
+
+```sh
+kubectl get --raw "/api/v1/nodes/<node-name>/proxy/pods" | wc -c
+```
+
+Set the buffer above the largest response with room for growth, while accounting for
+the collector's memory limit and other memory use. A response exceeding the buffer is
+discarded and Kubernetes metadata may be missing; monitor for buffer warnings.
 Kubernetes keys retain `/tracking_logs/<source-namespace>/...`; Compose keys retain their
 existing LMS-host paths. `PANORAMA_LOGS_UPLOAD_CHUNK_SIZE` is retained as a deprecated
 configuration key but is unused with PutObject. Drain existing buffers before switching
@@ -314,6 +325,7 @@ Set the following variables to configure Panorama:
 
 | `PANORAMA_USE_SPLIT_MONGO` | `True` | Set to false for versions older than Maple |
 | `PANORAMA_FLB_LOG_LEVEL` | `info` | Set the Fluent Bit logging level |
+| `PANORAMA_FLB_KUBE_BUFFER_SIZE` | `4M` | Maximum Kubernetes metadata HTTP response buffer; size for the largest node. |
 | `PANORAMA_RUN_K8S_FLUENTBIT` | `True` | Enable in exactly one SAAS/CUSTOM site per cluster; collects LMS logs from all namespaces. Set false in all other sites. |
 | `PANORAMA_DEBUG` | `False` | Set to true to run Panorama ELT in verbose debug mode |
 | `PANORAMA_LOGS_TOTAL_FILE_SIZE` | `50M` | Maximum size of log files before uploading to S3 |
